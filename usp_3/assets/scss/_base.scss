@@ -1,0 +1,253 @@
+// ---------- Base: reset, root custom props, typography, layout ----------
+@use 'variables' as *;
+
+// NOTE: Google Fonts are loaded in each page's <head> with <link rel="preconnect">
+// + <link rel="stylesheet"> rather than @import here. @import is render-blocking
+// and chains an extra request, which caused a visible font-swap reflow ("jump")
+// on every page navigation. Loading in <head> with preconnect avoids that.
+
+// Expose tokens as CSS custom properties (used dynamically in places)
+:root {
+    --red: #{$red};
+    --red-deep: #{$red-deep};
+    --maroon: #{$maroon};
+    --maroon-dark: #{$maroon-dark};
+    --ink: #{$ink};
+    --ink-soft: #{$ink-soft};
+    --paper: #{$paper};
+    --paper-warm: #{$paper-warm};
+    --line: #{$line};
+    --line-soft: #{$line-soft};
+    --line-strong: #{$line-strong};
+    --white: #{$white};
+    --serif: #{$serif};
+    --sans: #{$sans};
+    --maxw: #{$maxw};
+    --gut: #{$gut};
+    --radius: #{$radius};
+    --shadow-sm: #{$shadow-sm};
+    --shadow-md: #{$shadow-md};
+    --shadow-lg: #{$shadow-lg};
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scrollbar-gutter: stable;
+}
+
+body {
+    margin: 0;
+    font-family: $sans;
+    color: $ink;
+    background: $paper;
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: $serif;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.01em;
+    margin: 0;
+    color: $ink;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Layout helpers
+.container {
+    max-width: $maxw;
+    margin-inline: auto;
+    padding-inline: $gut;
+}
+
+.section {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.section--tight {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.center {
+    text-align: center;
+}
+
+// Centered section-heading block (subhead + title + optional lead).
+.section-head {
+    max-width: 680px;
+    margin-inline: auto;
+    text-align: center;
+
+    .lead {
+        margin: 1rem auto 0;
+    }
+}
+
+.lead {
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    color: $ink-soft;
+    max-width: 62ch;
+}
+
+// Eyebrow / section labels
+.subhead {
+    font-family: $sans;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: $red;
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    margin-bottom: 1.1rem;
+
+    &--center {
+        justify-content: center;
+    }
+}
+
+// Display headings
+h2.display {
+    font-size: clamp(2rem, 4.6vw, 3.35rem);
+}
+
+h1.display {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+
+.sub {
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    font-family: $serif;
+    font-weight: 500;
+    color: $maroon;
+}
+
+// USP monogram seal
+.seal {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: $red;
+    color: #fff;
+    line-height: .9;
+    padding: .5em .55em .42em;
+    border-radius: 3px;
+
+    .seal__mark {
+        font-family: $serif;
+        font-weight: 700;
+        font-size: 1.5em;
+        letter-spacing: .01em;
+    }
+
+    .seal__word {
+        font-family: $serif;
+        font-weight: 500;
+        font-size: .42em;
+        letter-spacing: .02em;
+        margin-top: .15em;
+    }
+}
+
+// Logo-image variant of the seal — drops the red box/padding so the supplied
+// logo art shows on its own. Used in the header/footer after the brand refresh.
+.seal--logo {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+
+    img {
+        width: 38px;
+        height: auto;
+    }
+}
+
+// Header logo: larger, and shrinks slightly once the page is scrolled.
+.site-header .seal--logo img {
+    width: 160px;
+    transition: width .2s ease;
+}
+
+.site-header.is-scrolled .seal--logo img {
+    width: 140px;
+}
+
+// Footer logo: larger and rendered solid white on the dark footer.
+.site-footer .seal--logo img {
+    width: 140px;
+    filter: brightness(0) invert(1);
+}
+
+// Utility
+.mt-1 {
+    margin-top: 1rem;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.mt-3 {
+    margin-top: 3rem;
+}
+
+// Light body text on dark (band-dark) sections.
+.text-on-dark {
+    color: rgba(#fff, .85);
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.maxw-prose {
+    max-width: 68ch;
+}
+
+.divider-rule {
+    height: 1px;
+    background: $line;
+    margin-block: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

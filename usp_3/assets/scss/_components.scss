@@ -1,0 +1,1622 @@
+// =========================================================
+//  Components — reusable UI pieces used across pages:
+//  buttons, chips, cards, stats, tags, forms, FAQ, tabs,
+//  the university list, assessment cards and the WhatsApp float.
+// =========================================================
+@use 'variables' as *;
+
+// Buttons
+// .btn is the base; modifiers set the colour treatment.
+// --primary = solid red (main CTA), --ghost = bordered dark,
+// --light / --outline-light = for use on dark maroon bands.
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-family: $sans;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: .85rem 1.6rem;
+    border-radius: $radius;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: .18s ease;
+    letter-spacing: .01em;
+
+    &--primary {
+        background: $red;
+        color: #fff;
+        box-shadow: $shadow-sm;
+
+        &:hover {
+            background: $red-deep;
+            transform: translateY(-2px);
+            box-shadow: $shadow-md;
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        border-color: currentColor;
+        color: $ink;
+
+        &:hover {
+            background: $ink;
+            color: #fff;
+            border-color: $ink;
+        }
+    }
+
+    &--light {
+        background: #fff;
+        color: $maroon;
+
+        &:hover {
+            background: $paper-warm;
+            transform: translateY(-2px);
+        }
+    }
+
+    &--outline-light {
+        background: transparent;
+        border-color: rgba(255,255,255,.55);
+        color: #fff;
+
+        &:hover {
+            background: rgba(255,255,255,.12);
+            border-color: #fff;
+        }
+    }
+}
+
+.btn-row {
+    display: flex;
+    gap: .9rem;
+    flex-wrap: wrap;
+}
+
+// Chips — small pill labels (e.g. "OCN London Accredited") with a red dot marker
+.chip {
+    font-family: $sans;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    background: #fff;
+    border: 1px solid $line;
+    color: $maroon;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    display: inline-flex;
+    gap: .4rem;
+    align-items: center;
+
+    &::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: $red;
+    }
+}
+
+// Placeholders — empty slots that stand in for real media
+// (campus photos, intro video, teacher profiles) until supplied.
+// --light is the dashed light variant; default is for dark backgrounds.
+.placeholder {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: rgba(255,255,255,.85);
+    text-align: center;
+    gap: .6rem;
+    padding: 1.5rem;
+
+    svg {
+        width: 46px;
+        height: 46px;
+        opacity: .8;
+    }
+
+    small {
+        font-family: $sans;
+        font-size: .78rem;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        opacity: .7;
+    }
+
+    &--light {
+        background: $paper-warm;
+        color: $ink-soft;
+        border: 1px dashed $line;
+
+        svg {
+            opacity: .5;
+        }
+    }
+}
+
+.damask {
+    position: absolute;
+    inset: 0;
+    opacity: .10;
+    background-size: cover;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+// Stat strip — the 4-up key-facts row. Each .stat is a white cell with a
+// red accent bar across its top (the ::before) and a large serif number.
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: $line;
+    border: 1px solid $line;
+    box-shadow: $shadow-md;
+}
+
+.stat {
+    background: #fff;
+    padding: 2.1rem 1.2rem;
+    text-align: center;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: $red;
+    }
+
+    b {
+        display: block;
+        font-family: $serif;
+        font-weight: 700;
+        font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+        color: $red;
+        line-height: 1;
+    }
+
+    span {
+        font-family: $sans;
+        font-size: .78rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: $ink;
+        margin-top: .6rem;
+        display: block;
+    }
+}
+
+// Grid helpers — base grid plus column-count modifiers.
+// Collapse to fewer columns at the breakpoints set in _layout.scss.
+.grid {
+    display: grid;
+    gap: 1.4rem;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+// Cards
+// .card = the standard white content card (icon + heading + text) used in
+// the "Why UniStart" and similar grids. Lifts and shadows on hover.
+.card {
+    background: #fff;
+    border: 1px solid $line-soft;
+    border-radius: 8px;
+    padding: 1.7rem;
+    transition: .2s ease;
+    position: relative;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $shadow-md;
+        border-color: $line;
+    }
+
+    h3 {
+        font-size: 1.4rem;
+        margin-bottom: .6rem;
+    }
+
+    p {
+        color: $ink-soft;
+        font-size: .97rem;
+        margin-bottom: .9rem;
+    }
+
+    &__icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 8px;
+        background: $paper-warm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $red;
+        margin-bottom: 1.1rem;
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    .more {
+        font-family: $sans;
+        font-weight: 600;
+        font-size: .9rem;
+        color: $red;
+        display: inline-flex;
+        gap: .35rem;
+        align-items: center;
+
+        &:hover {
+            gap: .6rem;
+        }
+    }
+
+    // Centered card keeps its icon centered too.
+    &.center &__icon {
+        margin-inline: auto;
+    }
+}
+
+// .feature-card = lighter bordered card for simple titled lists
+// (entry requirements, study skills). Gets light-on-dark treatment
+// when placed inside a .band-dark (see _layout.scss).
+.feature-card {
+    background: $paper;
+    border: 1px solid $line-strong;
+    border-radius: 8px;
+    padding: 1.5rem;
+
+    h3 {
+        font-size: 1.2rem;
+        margin-bottom: .4rem;
+    }
+
+    p {
+        font-size: .93rem;
+        color: $ink-soft;
+        margin: 0;
+    }
+}
+
+// White cards for stronger separation on light sections.
+.cards-white .feature-card {
+    background: $white;
+}
+
+// Tags
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .4rem;
+}
+
+.tag {
+    font-family: $sans;
+    font-size: .82rem;
+    font-weight: 500;
+    background: $paper-warm;
+    border: 1px solid $line;
+    color: $ink-soft;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+}
+
+// Fact boxes
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.fact {
+    border: 1px solid $line;
+    border-radius: 8px;
+    padding: 1.3rem;
+    background: #fff;
+    text-align: center;
+
+    b {
+        display: block;
+        font-family: $serif;
+        font-size: 1.35rem;
+        color: $maroon;
+    }
+
+    span {
+        font-size: .75rem;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: $ink-soft;
+    }
+}
+
+// Intake dates
+.intakes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.intake {
+    border: 1px solid $line;
+    border-radius: 10px;
+    padding: 1.8rem;
+    text-align: center;
+    background: #fff;
+    position: relative;
+    transition: .2s;
+
+    &:hover {
+        border-color: $red;
+        transform: translateY(-4px);
+        box-shadow: $shadow-md;
+    }
+
+    b {
+        display: block;
+        font-family: $serif;
+        font-size: 2rem;
+        color: $red;
+    }
+
+    span {
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        color: $ink-soft;
+    }
+}
+
+// Values / why-us
+.value {
+    padding: 1.5rem;
+    border-left: 3px solid $red;
+    background: #fff;
+    border-radius: 0 8px 8px 0;
+    border-top: 1px solid $line-soft;
+    border-right: 1px solid $line-soft;
+    border-bottom: 1px solid $line-soft;
+
+    h3 {
+        font-size: 1.2rem;
+        margin-bottom: .4rem;
+    }
+
+    p {
+        font-size: .93rem;
+        color: $ink-soft;
+        margin: 0;
+    }
+}
+
+// Timeline (awards) — vertical line with dot markers down the left edge,
+// used for the NLGS "Awards & Recognition" history.
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 2px solid $line;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.tl-item {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: -2.55rem;
+        top: .3rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: $red;
+        border: 3px solid $paper;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+        margin: .2rem 0 .3rem;
+    }
+
+    p {
+        font-size: .92rem;
+        color: $ink-soft;
+        margin: 0;
+    }
+}
+
+.tl-year {
+    font-family: $sans;
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    color: $red;
+}
+
+// Degree programs
+.degree-programs{
+    .lead{
+        margin-top: 1rem;
+    }
+}
+
+// Degree columns — multi-column list of degrees a pathway can lead to. 
+.degree-cols {
+    columns: 3;
+    column-gap: 2rem;
+    margin-top: 1.5rem;
+
+    li {
+        font-family: $sans;
+        font-size: .95rem;
+        padding: .3rem 0;
+        color: $ink-soft;
+        break-inside: avoid;
+        border-bottom: 1px dotted $line;
+    }
+}
+
+// Country pills
+.country-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    justify-content: center;
+}
+
+.country-pill {
+    font-family: $sans;
+    font-weight: 500;
+    font-size: .9rem;
+    background: #fff;
+    border: 1px solid $line;
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    display: inline-flex;
+    gap: .45rem;
+    align-items: center;
+}
+
+// Affiliates
+.affils {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.affil {
+    border: 1px solid $line-strong;
+    border-radius: 8px;
+    padding: 1.4rem;
+    background: $white;
+
+    h3 {
+        font-size: 1.05rem;
+        color: $maroon;
+        margin-bottom: .4rem;
+    }
+
+    p {
+        font-size: .88rem;
+        color: $ink-soft;
+        margin: 0;
+    }
+}
+
+// University portal — country tabs + live search box + results grid.
+// The filtering (active tab, search match, result count) is driven by
+// JS in main.js; these styles cover the controls and the result cards.
+.uni-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.6rem;
+}
+
+.tabs {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+    background: $paper-warm;
+    padding: .35rem;
+    border-radius: 999px;
+    border: 1px solid $line;
+}
+
+.tab {
+    font-family: $sans;
+    font-weight: 600;
+    font-size: .88rem;
+    color: $ink-soft;
+    padding: .5rem 1.1rem;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: .15s;
+
+    &.active {
+        background: $red;
+        color: #fff;
+        box-shadow: $shadow-sm;
+    }
+}
+
+.search {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 340px;
+
+    input {
+        width: 100%;
+        font-family: $sans;
+        font-size: .95rem;
+        padding: .7rem 1rem .7rem 2.5rem;
+        border: 1px solid $line;
+        border-radius: 999px;
+        background: #fff;
+        color: $ink;
+
+        &:focus {
+            outline: 2px solid $red;
+            outline-offset: 1px;
+            border-color: transparent;
+        }
+    }
+
+    svg {
+        position: absolute;
+        left: .9rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        color: $ink-soft;
+    }
+}
+
+.uni-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+}
+
+.uni {
+    background: #fff;
+    border: 1px solid $line-soft;
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    transition: .15s;
+
+    &:hover {
+        border-color: $red;
+        box-shadow: $shadow-sm;
+    }
+
+    &__flag {
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+
+    &__name {
+        font-family: $sans;
+        font-weight: 500;
+        font-size: .93rem;
+    }
+}
+
+.uni-empty {
+    grid-column: 1/-1;
+    text-align: center;
+    color: $ink-soft;
+    padding: 2rem;
+    font-style: italic;
+}
+
+.uni-count {
+    font-family: $sans;
+    font-size: .82rem;
+    color: $ink-soft;
+    letter-spacing: .04em;
+}
+
+// FAQ accordion — single-open. The "+" toggle rotates to "×" when open,
+// and the answer's max-height animates open/closed. Open/close state is
+// toggled by JS (main.js), which also closes any other open item.
+.faq {
+    max-width: 820px;
+    margin-inline: auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid $line;
+
+    &.open .faq-q::after {
+        transform: translateY(-50%) rotate(45deg);
+    }
+}
+
+.faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: $serif;
+    font-weight: 600;
+    font-size: 1.18rem;
+    color: $ink;
+    padding: 1.3rem 2.5rem 1.3rem 0;
+    position: relative;
+    display: flex;
+
+    &::after {
+        content: "+";
+        position: absolute;
+        right: .2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: $sans;
+        font-weight: 400;
+        font-size: 1.6rem;
+        color: $red;
+        transition: .25s;
+    }
+}
+
+.faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+
+    p {
+        color: $ink-soft;
+        font-size: 1rem;
+        padding-bottom: 1.3rem;
+        margin: 0;
+    }
+}
+
+// Application / contact form
+// .form-wrap is the two-column layout (form + contact details).
+// .form-success is the confirmation message shown on submit (hidden until
+// JS adds .show); wire the form to a real backend before launch.
+.form-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+}
+
+.form-card {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 12px;
+    padding: clamp(1.6rem, 3vw, 2.4rem);
+    box-shadow: $shadow-md;
+}
+
+.field {
+    margin-bottom: 1.1rem;
+
+    label {
+        display: block;
+        font-family: $sans;
+        font-size: .82rem;
+        font-weight: 600;
+        letter-spacing: .03em;
+        color: $ink-soft;
+        margin-bottom: .4rem;
+        text-transform: uppercase;
+    }
+
+    input, select {
+        width: 100%;
+        font-family: $sans;
+        font-size: 1rem;
+        padding: .75rem .9rem;
+        border: 1px solid $line;
+        border-radius: 6px;
+        background: $paper;
+        color: $ink;
+        transition: .15s;
+
+        &:focus {
+            outline: 2px solid $red;
+            outline-offset: 1px;
+            border-color: transparent;
+            // background-color (not the shorthand) so a select's custom arrow
+            // image isn't cleared on focus.
+            background-color: #fff;
+        }
+    }
+
+    // Custom dropdown chevron, inset from the right edge so it isn't flush
+    // against the field border. Extra right padding keeps text clear of it.
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 2.5rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23494345' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        background-size: 16px;
+    }
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-note {
+    font-size: .82rem;
+    color: $ink-soft;
+    margin-top: .4rem;
+}
+
+.form-success {
+    background: #F0FAF2;
+    border: 1px solid #BFE6C8;
+    color: #1E6B33;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: $sans;
+    font-size: .92rem;
+    margin-bottom: 1rem;
+    display: none;
+
+    &.show {
+        display: block;
+    }
+}
+
+// Contact details
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+}
+
+.contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+
+    .ci-ic {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        background: $paper-warm;
+        color: $red;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    b {
+        font-family: $sans;
+        font-size: .78rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: $ink-soft;
+        display: block;
+    }
+
+    a, span {
+        font-family: $serif;
+        font-size: 1.1rem;
+        color: $ink;
+    }
+}
+
+// Map embed — the Banani campus map. Currently a keyless Google Maps
+// iframe; swap for a keyed embed once the API key is confirmed.
+.map-embed {
+    border: 1px solid $line;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16/6;
+    background: $paper-warm;
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
+
+// Socials
+// Base social-icon buttons (e.g. the contact page block, outside the footer).
+// The .site-footer rules below are more specific and override these there.
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+
+    a {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid $line;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $ink-soft;
+        transition: .15s;
+    }
+
+    a:hover {
+        background: $red;
+        color: #fff;
+        border-color: $red;
+    }
+
+    a svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+// Note: scoped under .site-footer because the generic `.site-footer a`
+// rule sets display:block; without this extra specificity it would
+// override the flex centering below (equal specificity, later rule wins).
+.site-footer .socials {
+    display: flex;
+    gap: .7rem;
+    margin-top: .4rem;
+
+    a {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid $line;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $ink-soft;
+        transition: .15s;
+
+        &:hover {
+            background: $red;
+            color: #fff;
+            border-color: $red;
+        }
+    }
+
+    svg {
+        width: 18px;
+        height: 18px;
+        color: white;
+    }
+}
+
+// Assessment methods (centered icon cards, 3-up)
+.assess-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.assess-card {
+    background: #fff;
+    border: 1px solid $line-strong;
+    border-radius: 10px;
+    padding: 2rem 1.4rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+    transition: .2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $shadow-md;
+        border-color: $red;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        color: $ink;
+        margin: 0;
+        line-height: 1.25;
+    }
+}
+
+.assess-ic {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: $paper-warm;
+    color: $red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+// WhatsApp float — fixed bottom-right primary CTA, present on every page.
+// Green brand colour; label collapses to icon-only on small screens.
+.wa-float {
+    position: fixed;
+    right: 1.3rem;
+    bottom: 1.3rem;
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    background: #25D366;
+    color: #fff;
+    font-family: $sans;
+    font-weight: 600;
+    font-size: .92rem;
+    padding: .85rem 1.2rem;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px -8px rgba(37,211,102,.6);
+    transition: .2s;
+
+    &:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 16px 34px -8px rgba(37,211,102,.7);
+    }
+
+    svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .wa-txt {
+        white-space: nowrap;
+    }
+}
+
+// =========================================================
+//  Client revision components (Jun 2026)
+//  Re-authored to match the existing token + naming system.
+// =========================================================
+
+// Impact grid — the "UniStart in Numbers" 4-up figures shown on a dark band.
+// Light-on-dark by default; cells use the translucent treatment so they read
+// against the maroon gradient. Drops to 2 columns on tablet (see _layout.scss).
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.6rem;
+}
+
+.impact {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    padding: 2rem 1.2rem;
+    text-align: center;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        background: rgba(255,255,255,.1);
+        border-color: rgba(255,255,255,.4);
+        box-shadow: 0 18px 40px -16px rgba(0,0,0,.5);
+
+        .impact__ic {
+            transform: scale(1.08);
+            background: $red;
+            color: #fff;
+        }
+    }
+
+    b {
+        display: block;
+        font-family: $serif;
+        font-weight: 700;
+        font-size: clamp(2rem, 4vw, 2.9rem);
+        line-height: 1;
+        color: #fff;
+    }
+
+    // Exclude the icon box so the label styles don't hit it.
+    span:not(.impact__ic) {
+        display: block;
+        margin-top: .6rem;
+        font-size: .8rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.82);
+    }
+
+    &__ic {
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+        border-radius: 10px;
+        background: $white;
+        color: $red;
+        transition: transform .2s ease, background .2s ease, color .2s ease;
+
+        svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+    }
+}
+
+// Comparison table — UFP vs A-Levels. Header row is solid red; the row-label
+// column (tbody th) is a light grey, and the "UFP" answer cells get a faint
+// red tint to draw the eye. Wrapper scrolls horizontally on small screens.
+.compare-wrap {
+    margin-top: 2.6rem;
+    overflow-x: auto;
+}
+
+.compare {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid $line;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 18px 40px -24px rgba(94, 16, 19, .25);
+
+    th,
+    td {
+        text-align: left;
+        padding: 1.05rem 1.3rem;
+        vertical-align: top;
+        font-size: 1rem;
+        line-height: 1.5;
+        border-bottom: 1px solid $line-strong;
+        transition: background .15s ease;
+    }
+
+    thead th {
+        font-family: $serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+        background: $red;
+        border-bottom: none;
+
+        // De-emphasise the Aspect and A-Levels headers so the UFP column
+        // (kept red) reads as the highlighted option.
+        &:first-child {
+            background: #3A3537;
+        }
+
+        &:last-child {
+            background: #6B6B72;
+        }
+    }
+
+    tbody th {
+        font-weight: 700;
+        color: $ink;
+        background: #fff;
+        width: 20%;
+    }
+
+    // UFP column — highlighted with a warm tint.
+    td.ufp {
+        background: #FCEEEE;
+        color: $ink;
+        font-weight: 500;
+    }
+
+    // A-Levels column — slightly muted so the comparison reads clearly.
+    td.alevel {
+        color: #5F595B;
+    }
+
+    tbody tr:hover th {
+        background: #EFEFF1;
+    }
+
+    tbody tr:hover td.ufp {
+        background: #FBE6E6;
+    }
+
+    tbody tr:hover td.alevel {
+        background: #FAFAFB;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+}
+
+// Course meta — the 3-up "how the course runs" cards (length / teaching /
+// assessment) on the pathway pages. Collapses to one column on mobile.
+.course-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.3rem;
+    margin-top: 2.6rem;
+
+    .meta-card {
+        background: #fff;
+        border: 1px solid $line;
+        border-radius: 12px;
+        padding: 1.6rem 1.5rem;
+        box-shadow: $shadow-md;
+
+        h3 {
+            font-family: $sans;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: $red;
+            margin: 0 0 .7rem;
+        }
+
+        p {
+            margin: 0;
+            font-size: .96rem;
+            color: $ink-soft;
+        }
+    }
+}
+
+// feature-card icon badge — small rounded red-tinted square that sits above
+// the title in the "Everything you need" grid. Inverts to light when the
+// card sits inside a .band-dark (handled in _layout.scss).
+.feature-card__ic {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: rgba($red, .10);
+    color: $red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.1rem;
+
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+// Parent testimonials slider — horizontal carousel driven by JS in main.js.
+// Shows 3 cards (2 on tablet, 1 on mobile). The track translates by whole
+// pages; prev/next arrows and the dot pager are wired up in JS.
+//
+// Layout note: cards are sized with a CSS var (--tmt-per-view) the JS keeps
+// in sync with the breakpoint, and the track uses that same value so the
+// slide width and the JS offset can never disagree (this is what kept the
+// original client carousel looking empty / misaligned).
+.tmt-slider {
+    position: relative;
+    margin-top: 2.6rem;
+    --tmt-gap: 1.3rem;
+    --tmt-per-view: 3;
+}
+
+.tmt-viewport {
+    overflow: hidden;
+}
+
+.tmt-track {
+    display: flex;
+    gap: var(--tmt-gap);
+    transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+    will-change: transform;
+}
+
+.tmt {
+    flex: 0 0 calc((100% - (var(--tmt-per-view) - 1) * var(--tmt-gap)) / var(--tmt-per-view));
+    min-width: 0;
+    margin: 0; // <figure> carries a default 1em/40px margin — reset it, or the
+               // 40px side margins add to the track gap and break the paging.
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 10px;
+    padding: 1.6rem 1.5rem;
+    box-shadow: $shadow-md;
+    display: flex;
+    flex-direction: column;
+
+    p {
+        font-family: $sans;
+        font-size: 1.1rem;
+        font-style: italic;
+        line-height: 1.6;
+        color: $ink;
+        margin: 0 0 1rem;
+    }
+
+    &__stars {
+        color: #F5B301;
+        letter-spacing: 4px;
+        font-size: 1.35rem;
+        line-height: 1;
+        margin-bottom: .85rem;
+        text-shadow: 0 1px 2px rgba(196, 130, 0, .25);
+    }
+
+    &__by {
+        margin-top: auto;
+        font-family: $sans;
+        font-size: .82rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: $red;
+    }
+}
+
+.tmt-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid $line-strong;
+    background: #fff;
+    color: $red;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: $shadow-md;
+    transition: .15s;
+
+    &:hover {
+        background: $red;
+        color: #fff;
+        border-color: $red;
+    }
+
+    svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+// Arrows sit fully outside the cards, 36px clear of the content edge, so the
+// cards keep the full content width.
+.tmt-prev {
+    left: auto;
+    right: 100%;
+    margin-right: 36px;
+}
+
+.tmt-next {
+    right: auto;
+    left: 100%;
+    margin-left: 36px;
+}
+
+// Below ~1280px there isn't room outside the content for the arrows, so pull
+// them back to the edges over a small reserved padding (no card overlap).
+@media (max-width: 1279px) {
+    .tmt-slider {
+        padding-inline: 3.5rem;
+    }
+
+    .tmt-prev {
+        right: auto;
+        left: 0;
+        margin-right: 0;
+    }
+
+    .tmt-next {
+        left: auto;
+        right: 0;
+        margin-left: 0;
+    }
+}
+
+.tmt-dots {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: 2.8rem;
+
+    button {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 0;
+        background: $line-strong;
+        cursor: pointer;
+        padding: 0;
+        transition: .15s;
+
+        &.on {
+            background: $red;
+            width: 26px;
+            border-radius: 5px;
+        }
+    }
+}
+
+// University list rows — replaces the old static .uni card. Each row is a
+// button that opens the detail modal (see .uni-modal). Country/search
+// filtering is handled by the same JS portal logic as before.
+.uni-row {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid $line-soft;
+    border-radius: 10px;
+    padding: .95rem 1.1rem;
+    font-family: $sans;
+    cursor: pointer;
+    transition: .15s;
+
+    &:hover,
+    &:focus-visible {
+        border-color: $red;
+        background: #FBF1F1;
+        transform: translateX(3px);
+        outline: none;
+    }
+
+    &:hover .uni-row__arrow {
+        transform: translateX(3px);
+    }
+
+    &__flag {
+        font-size: 1.15rem;
+        line-height: 1;
+        flex: 0 0 auto;
+    }
+
+    &__name {
+        font-family: $serif;
+        font-weight: 700;
+        font-size: 1.04rem;
+        color: $ink;
+        line-height: 1.25;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    &__loc {
+        font-size: .78rem;
+        color: $ink-soft;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        max-width: 38%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__arrow {
+        flex: 0 0 auto;
+        color: $red;
+        font-weight: 700;
+        font-size: 1.05rem;
+        transition: transform .15s;
+    }
+}
+
+// University detail modal — opened from a .uni-row. Populated from the row's
+// data-* attributes by JS. Backdrop blurs the page; the panel pops in. The
+// hero strip takes the row's brand gradient and shows the initials + flag.
+.uni-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba($ink, .6);
+        backdrop-filter: blur(3px);
+        animation: fadeIn .2s ease;
+    }
+
+    &__panel {
+        position: relative;
+        z-index: 1;
+        width: min(560px, 100%);
+        max-height: 90vh;
+        overflow-y: auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 40px 90px -30px rgba(0,0,0,.5);
+        animation: popIn .25s cubic-bezier(.2, .8, .3, 1.1);
+    }
+
+    &__hero {
+        position: relative;
+        aspect-ratio: 16/7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px 16px 0 0;
+        overflow: hidden;
+    }
+
+    &__ini {
+        position: relative;
+        z-index: 1;
+        font-family: $serif;
+        font-weight: 700;
+        font-size: 3rem;
+        color: #fff;
+        text-shadow: 0 2px 16px rgba(0,0,0,.35);
+    }
+
+    &__flag {
+        position: absolute;
+        top: .9rem;
+        left: 1rem;
+        z-index: 2;
+        font-size: 1.3rem;
+        background: rgba(255,255,255,.92);
+        border-radius: 7px;
+        padding: .2rem .5rem;
+        line-height: 1;
+    }
+
+    &__close {
+        position: absolute;
+        top: .8rem;
+        right: .9rem;
+        z-index: 3;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255,255,255,.9);
+        color: $ink;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: .15s;
+
+        &:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+    }
+
+    &__content {
+        padding: 1.6rem 1.8rem 1.8rem;
+    }
+
+    &__name {
+        font-family: $serif;
+        font-weight: 700;
+        font-size: 1.6rem;
+        line-height: 1.15;
+        color: $ink;
+        margin: 0 0 .3rem;
+    }
+
+    &__loc {
+        font-family: $sans;
+        font-size: .9rem;
+        color: $ink-soft;
+        margin: 0 0 1rem;
+    }
+
+    &__desc {
+        font-size: .96rem;
+        line-height: 1.6;
+        color: $ink-soft;
+        margin: 0 0 1.4rem;
+    }
+
+    &__meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 0 0 1.5rem;
+
+        dt {
+            font-family: $sans;
+            font-size: .64rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: $red;
+            margin-bottom: .3rem;
+        }
+
+        dd {
+            margin: 0;
+            font-family: $sans;
+            font-size: .92rem;
+            color: $ink;
+        }
+    }
+
+    &__cta .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+// Modal animations
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(14px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+// Legal pages (Terms / Privacy) — simple prose column.
+.legal-body {
+    p {
+        color: $ink-soft;
+        margin-bottom: 1.1rem;
+    }
+
+    h2 {
+        font-family: $serif;
+        margin: 2rem 0 .8rem;
+    }
+}

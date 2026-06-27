@@ -1,0 +1,986 @@
+// =========================================================
+//  Layout — page-level structure: header/nav, hero, the
+//  light/dark section bands, journey & units grids, the
+//  two-column split (with sticky title + fill image), the
+//  interior page hero, footer, and all responsive overrides.
+// =========================================================
+@use 'variables' as *;
+
+// Header / nav — sticky translucent bar with blur. The nav CTA button
+// stays solid red on all states; the mobile menu collapses (see responsive).
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid $line-strong;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.35rem;
+    transition: padding-block .2s ease;
+}
+
+// Compact state once scrolled.
+.site-header.is-scrolled .nav {
+    padding-block: .6rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-family: $serif;
+
+    .seal {
+        font-size: 14px;
+    }
+
+    &__txt {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+
+        b {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -.01em;
+        }
+
+        span {
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: $ink-soft;
+            font-family: $sans;
+            margin-top: .18rem;
+        }
+    }
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+
+    a {
+        font-family: $sans;
+        font-size: .9rem;
+        font-weight: 500;
+        color: $ink-soft;
+        padding: .5rem .7rem;
+        border-radius: $radius;
+        transition: .15s;
+        position: relative;
+
+        &:hover {
+            color: $ink;
+            background: $paper-warm;
+        }
+
+        &.active:not(.nav-cta) {
+            color: $red;
+            font-weight: 600;
+        }
+
+        &.nav-cta {
+            color: #fff;
+            font-weight: 600;
+
+            &:hover {
+                color: #fff;
+                background: $red-deep;
+            }
+        }
+    }
+}
+
+.nav-cta {
+    margin-left: .4rem;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: .4rem;
+
+    span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: $ink;
+        margin: 5px 0;
+        transition: .25s;
+    }
+}
+
+// Hero
+.hero {
+    position: relative;
+    overflow: hidden;
+    // Peach base with a full-width texture strip at the top and bottom. The fade
+    // toward the centre is baked into the images (alpha gradient), so it scales
+    // with the strip on every device instead of a viewport-percentage overlay.
+    background-color: $peach;
+    background-image:
+        // Tunable centre veil: peach in the middle, fading to transparent toward
+        // the top/bottom. Widen the band (move 42%/58% outward) for more central
+        // fade, narrow it for less. Supplements the baked image fade.
+        linear-gradient(180deg,
+            rgba($peach, 0) 0%,
+            rgba($peach, .5) 42%,
+            rgba($peach, .5) 58%,
+            rgba($peach, 0) 100%),
+        url("../images/hero-texture-top.webp"),
+        url("../images/hero-texture-bottom.webp");
+    background-position: center, top center, bottom center;
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-size: cover, 100% auto, 100% auto;
+
+    &__inner {
+        display: grid;
+        grid-template-columns: 1.20fr .80fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: center;
+        padding-block: clamp(5rem, 10vw, 8.5rem);
+    }
+
+    &__badges {
+        display: flex;
+        gap: .5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.4rem;
+    }
+
+    h1 {
+        margin-bottom: 1.2rem;
+    }
+
+    .accent {
+        color: $red;
+    }
+
+    &__media {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        aspect-ratio: 4/5;
+        box-shadow: $shadow-lg;
+    }
+}
+
+
+// ---- Hero — client revision variant (logo-led) ----
+// The revised homepage hero leads with an uppercase eyebrow, a two-line
+// "duo" lockup (solid + outline), a lighter headline and a logo panel in
+// place of the old photo. These sit alongside the original .hero styles;
+// a page simply uses whichever markup it needs.
+.hero__eyebrow {
+    display: block;
+    font-family: $sans;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-weight: 700;
+    font-size: .74rem;
+    color: $red;
+    margin-bottom: 1.3rem;
+    max-width: 30rem;
+    line-height: 1.5;
+}
+
+// Two-line lockup: solid word over an outlined word.
+.duo {
+    font-family: $sans;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1.02;
+    margin-bottom: .6rem;
+
+    &__solid {
+        display: block;
+        color: $red;
+        font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+    }
+
+    &__outline {
+        display: block;
+        font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+        color: transparent;
+        -webkit-text-stroke: 1.5px $red;
+    }
+}
+
+// Scoped above h1.display so this size applies only to the homepage hero h1.
+.hero__copy .hero__h1 {
+    font-weight: 600;
+    font-size: 3.8rem;
+    margin: 1rem 0 1.7rem;
+}
+
+.hero__h1 em {
+    font-style: italic;
+    font-weight: 500;
+    // Client may revert to red ($red) — change here only, no HTML edit.
+    color: $ink;
+}
+
+// Logo panel (right column of the revised hero)
+.hero__logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: fit-content;
+    margin-left: auto;
+
+    img {
+        width: min(420px, 100%);
+        border-radius: 10px;
+        filter: drop-shadow(0 24px 50px rgba($red, .28));
+    }
+}
+
+.hero__chip {
+    margin-top: 3rem;
+    font-family: $sans;
+    font-size: .84rem;
+    font-weight: 500;
+    color: $ink;
+    background: #fff;
+    border: 1px solid $line-strong;
+    border-radius: 99px;
+    padding: .55rem 1.25rem;
+}
+
+// Dark band — full-width maroon gradient section used for emphasis blocks.
+// Headings/text are inverted to light. Cards and feature-cards placed inside
+// get a translucent light-on-dark treatment so their text stays readable.
+.band-dark {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(155deg, $maroon 0%, $maroon-dark 100%);
+
+    h2, h3 {
+        color: #fff;
+    }
+
+    .lead {
+        color: rgba(255,255,255,.82);
+    }
+
+    .subhead {
+        color: #ffd9da;
+    }
+
+    // cards inside dark band need light-on-dark treatment
+    .feature-card {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.16);
+
+        h3 {
+            color: #fff;
+        }
+
+        p {
+            color: rgba(255,255,255,.78);
+        }
+    }
+
+    .card {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.16);
+
+        h3 {
+            color: #fff;
+        }
+
+        p {
+            color: rgba(255,255,255,.78);
+        }
+
+        &:hover {
+            border-color: rgba(255,255,255,.4);
+            box-shadow: 0 18px 40px -16px rgba(0,0,0,.5);
+        }
+    }
+}
+
+// Dark band with brand texture — same maroon gradient as .band-dark but with
+// the decorative background image (bg-texture.jpg) layered underneath the
+// gradient overlay. Used on "UniStart in Numbers" and the About features.
+.band-dark.band-texture {
+    background:
+        linear-gradient(155deg, rgba(122,10,5,.82) 0%, rgba(43,10,8,.92) 100%),
+        url("../images/bg-texture.jpg") center / cover no-repeat;
+}
+
+// feature-card icon inside a dark band → light-on-dark
+.band-dark .feature-card__ic {
+    background: rgba(255,255,255,.12);
+    color: #ffd9da;
+}
+
+// Soft gray band (light section separator)
+.band-soft {
+    background: $paper-warm;
+    border-block: 1px solid $line-strong;
+}
+
+// Journey / steps
+.journey {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    counter-reset: step;
+}
+
+.step {
+    position: relative;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 8px;
+    padding: 1.6rem 1.4rem;
+
+    h3 {
+        font-size: 1.15rem;
+        margin-bottom: .4rem;
+    }
+
+    p {
+        color: rgba(255,255,255,.78);
+        font-size: .92rem;
+        margin: 0;
+    }
+}
+
+.step__num {
+    font-family: $serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #ffd9da;
+    display: block;
+    margin-bottom: .5rem;
+}
+
+// index 'Your Journey' steps: white cards with dark text
+.journey .step {
+    background: #fff;
+    border: 1px solid $line;
+    box-shadow: $shadow-md;
+
+    .step__num {
+        color: $red;
+    }
+
+    h3 {
+        color: $ink;
+    }
+
+    p {
+        color: $ink-soft;
+    }
+}
+
+// Journey flow as a snake (desktop, 3 columns): 01-02-03 across, down to 04,
+// then 06-05-04 back across. Arrows are decorative pseudo-elements; the DOM
+// order stays 01-06.
+@media (min-width: 981px) {
+    .journey .step:nth-child(4) { grid-area: 2 / 3; }
+    .journey .step:nth-child(5) { grid-area: 2 / 2; }
+    .journey .step:nth-child(6) { grid-area: 2 / 1; }
+
+    .journey .step::after {
+        content: "";
+        position: absolute;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: $red url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat;
+        box-shadow: 0 5px 14px -4px rgba(0, 0, 0, .5);
+        z-index: 3;
+    }
+
+    // Row 1: point right (01 -> 02 -> 03)
+    .journey .step:nth-child(1)::after,
+    .journey .step:nth-child(2)::after {
+        right: calc(-0.6rem - 19px);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    // 03 -> 04: point down
+    .journey .step:nth-child(3)::after {
+        bottom: calc(-0.6rem - 19px);
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+    }
+
+    // Row 2 is reversed, so the flow points left (04 -> 05 -> 06)
+    .journey .step:nth-child(4)::after,
+    .journey .step:nth-child(5)::after {
+        left: calc(-0.6rem - 19px);
+        top: 50%;
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    // 06 is the end — no arrow
+    .journey .step:nth-child(6)::after {
+        content: none;
+    }
+}
+
+// Mobile (single column): a downward arrow under every card except the last.
+// Tablet (681–980px) is intentionally left without arrows for now.
+@media (max-width: 680px) {
+    .journey .step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: $red url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat;
+        box-shadow: 0 5px 14px -4px rgba(0, 0, 0, .5);
+        z-index: 3;
+        bottom: calc(-0.6rem - 19px);
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+    }
+}
+
+// Specialised units grid — 3-column grid where the section title occupies
+// the first two cells (.units-head, spanning 2 columns) so the 7 unit cards
+// flow into a balanced 3x3 with no orphan card in the last row. Cards are
+// white for readability on the dark band; the title text stays light.
+.units-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 1rem;
+
+    .units-head {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: .5rem .5rem;
+
+        .subhead {
+            color: #ffd9da;
+        }
+
+        h2 {
+            color: #fff;
+        }
+    }
+
+    .unit-card {
+        background: #fff;
+        border: 1px solid $line;
+        border-radius: 8px;
+        padding: 1.6rem;
+        transition: .2s ease;
+        box-shadow: $shadow-md;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: $shadow-lg;
+            border-color: $red;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            color: $ink;
+            margin-bottom: .5rem;
+        }
+
+        p {
+            font-size: .93rem;
+            color: $ink-soft;
+            margin: 0;
+        }
+    }
+}
+
+// Pathway split cards
+.pathway {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+}
+
+.pathway__card {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+        font-size: 1.7rem;
+        color: $maroon;
+        margin-bottom: .7rem;
+    }
+
+    p {
+        color: var(--ink-soft);
+    }
+
+    .btn {
+        align-self: flex-start;
+        margin-top: 1.5rem;
+    }
+}
+
+.pathway__num {
+    font-family: $serif;
+    font-weight: 700;
+    color: $red;
+    font-size: 1.1rem;
+    letter-spacing: .05em;
+    margin-bottom: .3rem;
+    display: block;
+}
+
+// Two-column prose with media — the default content split (title | body,
+// or text | image). Top-aligned by default; stretches when it contains a
+// fill column. Collapses to a single column on tablet/mobile (responsive).
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+
+    &:has(.split__col-fill) {
+        align-items: stretch;
+    }
+
+    &--media-left .split__media {
+        order: -1;
+    }
+}
+
+// Sticky title column — pins the title while the adjacent column scrolls.
+// Sticks within its section only (releases when the section ends).
+.split__sticky {
+    position: sticky;
+    top: 90px;
+    align-self: start;
+}
+
+// Fill column — a flex column whose image grows to align its bottom edge
+// with the bottom of the adjacent text column.
+.split__col-fill {
+    display: flex;
+    flex-direction: column;
+}
+
+.fill-media {
+    flex: 1;
+    min-height: 200px;
+    margin-top: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(155deg, $maroon 0%, $maroon-dark 100%);
+    box-shadow: $shadow-md;
+
+    .placeholder {
+        height: 100%;
+    }
+}
+
+// CTA band
+.cta-band {
+    text-align: center;
+
+    h2 {
+        margin-bottom: .8rem;
+    }
+
+    // Intro lead: centered with a bottom gap above the button.
+    .lead {
+        margin: 0 auto 1.6rem;
+    }
+}
+
+// Interior page hero
+.page-hero {
+    background: linear-gradient(160deg, #fbf4f4, #eeeef5 80%);
+    border-bottom: 1px solid $line-strong;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    .lead {
+        margin-top: 1rem;
+    }
+}
+
+.breadcrumb {
+    font-family: $sans;
+    font-size: .8rem;
+    color: $ink-soft;
+    margin-bottom: 1rem;
+    letter-spacing: .03em;
+
+    a:hover {
+        color: $red;
+    }
+}
+
+/* About Page */
+
+.about-content{
+    .display{
+        margin-bottom: 24px;
+    }
+}
+
+// About Us image — clean, no frame/shadow, fits without cropping and matches
+// the text column height on desktop.
+.about-media {
+    align-self: stretch;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transform: translateY(-30px);
+    }
+}
+
+@media (max-width: $bp-md) {
+    .about-media {
+        align-self: auto;
+
+        img {
+            height: auto;
+            max-height: 70vh;
+            transform: none;
+        }
+    }
+}
+
+// Student stories image — clean cutout, no frame/shadow, no crop.
+.stories-media img {
+    display: block;
+    width: 90%;
+    height: auto;
+    margin-inline: auto;
+}
+
+// Centre the text vertically against the (taller) image.
+.stories-copy {
+    align-self: center;
+}
+
+// Slightly tighter top/bottom padding for the student stories section only.
+.stories-section {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.mission-vision{
+    background: #ececee;
+
+}
+
+// Footer
+.site-footer {
+    background: $ink;
+    color: rgba(255,255,255,.72);
+    padding-block: 3.5rem 2rem;
+    font-size: .92rem;
+
+    h4 {
+        color: #fff;
+        font-family: $sans;
+        font-size: .78rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    a {
+        color: rgba(255,255,255,.7);
+        display: block;
+        padding: .28rem 0;
+        transition: .15s;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.footer-brand {
+    p {
+        color: rgba(255,255,255,.6);
+        max-width: 34ch;
+        font-size: .9rem;
+    }
+
+    .seal {
+        font-size: 13px;
+        margin-bottom: 1rem;
+    }
+}
+
+// Footer social icons row
+.site-footer .socials {
+    display: flex;
+    gap: .7rem;
+    margin-top: .4rem;
+
+    a {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,.2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,255,255,.7);
+        transition: .15s;
+
+        &:hover {
+            background: $red;
+            color: #fff;
+            border-color: $red;
+        }
+
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+
+// Footer legal links (Terms / Privacy) — sit in the footer bottom bar.
+.footer-legal {
+    display: inline-flex;
+    gap: 1.2rem;
+
+    a:hover {
+        color: #fff;
+    }
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: .82rem;
+    color: rgba(255,255,255,.5);
+}
+
+.footer-accred {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+    margin-top: .6rem;
+
+    span {
+        font-size: .72rem;
+        border: 1px solid rgba(255,255,255,.2);
+        padding: .25rem .6rem;
+        border-radius: 4px;
+        color: rgba(255,255,255,.6);
+    }
+}
+
+// ============ Responsive ============
+// $bp-md (tablet): multi-column grids drop to 2 columns, splits stack,
+// hero media moves above copy.
+// $bp-sm (mobile): everything goes single-column, the nav collapses into
+// a toggleable menu, and the WhatsApp label hides to an icon.
+@media (max-width: $bp-md) {
+    .hero__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__logo {
+        order: -1;
+        margin-bottom: 1rem;
+    }
+
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .course-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__media {
+        aspect-ratio: 16/10;
+        max-height: 360px;
+        order: -1;
+    }
+
+    .grid-4, .facts, .affils {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3, .journey, .intakes {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .uni-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .degree-cols {
+        columns: 2;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .split, .form-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .split--media-left .split__media {
+        order: 0;
+    }
+
+    .units-grid {
+        grid-template-columns: 1fr 1fr;
+
+        .units-head {
+            grid-column: span 2;
+        }
+    }
+
+    .assess-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: $bp-sm) {
+    body {
+        font-size: 16px;
+    }
+
+    .tmt-slider {
+        padding-inline: 2.6rem;
+    }
+
+    .tmt-nav {
+        width: 38px;
+        height: 38px;
+    }
+
+    .tmt-nav svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .uni-row__loc {
+        display: none;
+    }
+
+    .uni-modal__meta {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: $paper;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem $gut;
+        gap: .2rem;
+        border-bottom: 1px solid $line;
+        box-shadow: $shadow-md;
+        transform: translateY(-12px);
+        opacity: 0;
+        pointer-events: none;
+        transition: .2s;
+
+        &.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        a {
+            padding: .7rem .5rem;
+        }
+    }
+
+    .nav-cta {
+        margin: .4rem 0 0;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .stats, .grid-3, .grid-4, .facts, .journey, .intakes, .pathway, .uni-grid, .affils, .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .degree-cols {
+        columns: 1;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wa-float {
+        padding: .9rem;
+
+        .wa-txt {
+            display: none;
+        }
+    }
+
+    .hero__badges {
+        justify-content: flex-start;
+    }
+
+    .units-grid {
+        grid-template-columns: 1fr;
+
+        .units-head {
+            grid-column: span 1;
+        }
+    }
+
+    .assess-grid {
+        grid-template-columns: 1fr;
+    }
+}

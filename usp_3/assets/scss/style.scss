@@ -1,0 +1,17 @@
+// =========================================================
+//  UniStart Pathways — main stylesheet entry
+//  Brand: red #ED1C24 · maroon #9B1B1F · paper #F6F6F7
+//  Type:  Crimson Pro (display/serif) · Inter (UI/labels)
+//
+//  Compile:  sass assets/scss/style.scss assets/css/style.css
+//  Partials are organised by concern:
+//    _variables  — design tokens ($vars)
+//    _base       — reset, :root custom props, typography, helpers
+//    _components — buttons, cards, stats, forms, faq, tabs, units…
+//    _layout     — header, hero, bands, journey, footer, responsive
+// =========================================================
+
+@use 'variables';
+@use 'base';
+@use 'components';
+@use 'layout';

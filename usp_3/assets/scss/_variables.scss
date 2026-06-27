@@ -1,0 +1,39 @@
+// =========================================================
+//  UniStart Pathways — Design tokens
+//  Full SCSS variables. Compiled into :root custom props in base.
+// =========================================================
+
+// Brand colours
+$red:          #ED1C24;
+$red-deep:     #C8141B;
+$maroon:       #9B1B1F;
+$maroon-dark:  #5E1013;
+
+// Neutrals / surfaces
+$ink:          #1A1718;
+$ink-soft:     #494345;
+$paper:        #F6F6F7;
+$paper-warm:   #ECECEE;
+$peach:        rgb(252, 238, 233);  // warm hero background tint
+$line:         #D9D9DD;
+$line-soft:    #E8E8EB;
+$line-strong:  #C2C2C8;
+$white:        #FFFFFF;
+
+// Type
+$serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+$sans:  'Inter', system-ui, -apple-system, sans-serif;
+
+// Layout
+$maxw:   1180px;
+$gut:    clamp(1.25rem, 4vw, 3rem);
+$radius: 4px;
+
+// Shadows
+$shadow-sm: 0 1px 3px rgba(26,20,19,.06), 0 1px 2px rgba(26,20,19,.04);
+$shadow-md: 0 10px 30px -12px rgba(94,16,19,.22);
+$shadow-lg: 0 24px 60px -20px rgba(94,16,19,.30);
+
+// Breakpoints
+$bp-md: 980px;
+$bp-sm: 680px;
